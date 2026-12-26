@@ -1,0 +1,187 @@
+/* Checkbox, Radio, Switch. */
+
+/* ---------- Checkbox / Radio / Switch ---------- */
+.fr-check,
+.fr-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  cursor: pointer;
+  font: 400 14px/20px var(--font-sans);
+  color: var(--text-primary);
+}
+.fr-check input,
+.fr-radio input {
+  appearance: none;
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-input);
+  cursor: pointer;
+}
+.fr-check input {
+  border-radius: var(--radius-sm);
+}
+.fr-radio input {
+  border-radius: var(--radius-full);
+}
+.fr-check input:checked,
+.fr-radio input:checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.fr-check input:indeterminate {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+/* Check marks: drawn as a mask, colored by a token, so they pass contrast in both themes.
+   The SVGs below are alpha masks only: 'black' means "opaque", not a color. */
+.fr-check input,
+.fr-row-check {
+  position: relative;
+}
+.fr-check input:checked::after,
+.fr-check input:indeterminate::after,
+.fr-row-check:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--text-on-brand);
+  -webkit-mask: var(--fr-mark) center / 14px 14px no-repeat;
+  mask: var(--fr-mark) center / 14px 14px no-repeat;
+}
+.fr-check input:checked::after,
+.fr-row-check:checked::after {
+  --fr-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.fr-check input:indeterminate::after {
+  --fr-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.fr-check input:disabled::after,
+.fr-row-check:disabled::after {
+  background-color: var(--text-disabled);
+}
+.fr-radio input:checked {
+  box-shadow: inset 0 0 0 3px var(--bg-surface);
+}
+.fr-check input:disabled,
+.fr-radio input:disabled {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+.fr-check.is-disabled,
+.fr-radio.is-disabled,
+.fr-switch.is-disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.fr-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font: 400 14px/20px var(--font-sans);
+  color: var(--text-primary);
+}
+.fr-switch input {
+  appearance: none;
+  margin: 0;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  background: var(--border-input);
+  border: none;
+  border-radius: var(--radius-full);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.fr-switch input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--switch-knob);
+  border-radius: var(--radius-full);
+  transition: translate 120ms;
+}
+.fr-switch input:checked {
+  background: var(--brand);
+}
+.fr-switch input:checked::after {
+  translate: 16px 0;
+}
+.fr-switch input:disabled {
+  background: var(--border-subtle);
+  cursor: not-allowed;
+}
+
+/* Checkbox error */
+.fr-check.is-invalid {
+  color: var(--error);
+}
+.fr-check.is-invalid input {
+  border-color: var(--error);
+}
+
+/* ---------- Choice controls: hint and error text ----------
+   Error must not be color-only (WCAG 1.4.1, 3.3.1): a text message with icon,
+   linked via aria-describedby, the same as in fr-form-item. */
+
+/* Single checkbox with hint/error. Text aligns with the label text:
+   16px box + space-2 gap. */
+.fr-choice-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.fr-choice-item > .fr-hint,
+.fr-choice-item > .fr-error-msg {
+  padding-left: calc(16px + var(--space-2));
+}
+
+/* Radio group: <fieldset class="fr-choice-group"><legend class="fr-label">.
+   Order like GOV.UK: legend, hint, error, then the options. */
+.fr-choice-group {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.fr-choice-group > legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.fr-choice-group > .fr-hint,
+.fr-choice-group > .fr-error-msg {
+  margin-bottom: var(--space-2);
+}
+.fr-choice-group .fr-choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Shared text styles for hint/error outside fr-form-item (same values as inside it). */
+.fr-choice-item > .fr-hint,
+.fr-choice-group > .fr-hint {
+  display: block;
+  font: 400 12px/16px var(--font-sans);
+  color: var(--text-secondary);
+}
+.fr-choice-item > .fr-error-msg,
+.fr-choice-group > .fr-error-msg {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: 400 12px/16px var(--font-sans);
+  color: var(--error);
+}
+.fr-choice-group.is-invalid .fr-radio input {
+  border-color: var(--error);
+}

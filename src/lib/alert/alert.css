@@ -1,0 +1,93 @@
+/* Alert. Shared rules (focus ring, reduced motion) are in styles/frog-base.css. */
+
+/* ---------- Alert: InlineAlert and Banner ----------
+   A message that stays in the page flow (unlike Toast). Never auto-dismisses.
+   Tone = subtle background + 3px edge + icon by tone (different shape per tone,
+   not color only, WCAG 1.4.1). Text stays text-primary: 11:1+ on every subtle
+   background in both themes; icon and links 4.5:1+. */
+.fr-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--info);
+  border-radius: var(--radius-md);
+  background: var(--info-subtle);
+  font: 400 14px/20px var(--font-sans);
+  color: var(--text-primary);
+}
+.fr-alert > .fr-ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--info);
+}
+.fr-alert-body {
+  flex: 1;
+  min-width: 0;
+}
+.fr-alert-title {
+  display: block;
+  font-weight: 600;
+}
+.fr-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.fr-alert > .fr-icon-btn {
+  flex: none;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  margin: -6px -8px -6px 0;
+}
+.fr-alert > .fr-icon-btn:hover,
+.fr-alert > .fr-icon-btn.is-hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.fr-alert--success {
+  background: var(--success-subtle);
+  border-left-color: var(--success);
+}
+.fr-alert--success > .fr-ico {
+  color: var(--success);
+}
+.fr-alert--warning {
+  background: var(--warning-subtle);
+  border-left-color: var(--warning);
+}
+.fr-alert--warning > .fr-ico {
+  color: var(--warning);
+}
+.fr-alert--error {
+  background: var(--error-subtle);
+  border-left-color: var(--error);
+}
+.fr-alert--error > .fr-ico {
+  color: var(--error);
+}
+/* Banner: full width at the top of the app shell or page (offline, demo sandbox).
+   No radius, no side borders; the edge moves to the bottom line. */
+.fr-alert--banner {
+  align-items: center;
+  border-radius: 0;
+  border-width: 0 0 1px;
+  border-left: none;
+  padding: var(--space-2) var(--space-4);
+}
+.fr-alert--banner .fr-alert-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+.fr-alert--banner .fr-alert-title {
+  display: inline;
+}
+.fr-alert--banner .fr-alert-actions {
+  margin: 0 0 0 auto;
+}

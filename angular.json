@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": { "packageManager": "pnpm", "analytics": false },
+  "projects": {
+    "frog-ui": {
+      "projectType": "library",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "fr",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "ng-package.json",
+            "tsConfig": "tsconfig.lib.json"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "watch": false,
+            "setupFiles": ["src/test-setup.ts"],
+            "runner": "vitest",
+            "runnerConfig": "vitest.config.ts",
+            "buildTarget": "frog-ui:build"
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "port": 4400,
+            "configDir": ".storybook",
+            "tsConfig": ".storybook/tsconfig.json",
+            "compodoc": false,
+            "styles": ["src/styles/tokens.css", "src/styles/frog-base.css"]
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "outputDir": "dist/storybook",
+            "configDir": ".storybook",
+            "tsConfig": ".storybook/tsconfig.json",
+            "compodoc": false,
+            "styles": ["src/styles/tokens.css", "src/styles/frog-base.css"]
+          }
+        }
+      }
+    }
+  }
+}

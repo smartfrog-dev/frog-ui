@@ -1,0 +1,104 @@
+/* Badge, Tag, Avatar. */
+.fr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 var(--space-2) 0 7px;
+  font: 500 12px/16px var(--font-sans);
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+.fr-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+.fr-badge--success {
+  background: var(--success-subtle);
+  color: var(--success);
+}
+.fr-badge--warning {
+  background: var(--warning-subtle);
+  color: var(--warning);
+}
+.fr-badge--warning::before {
+  border-radius: 1px;
+  rotate: 45deg;
+} /* diamond, never colour only */
+.fr-badge--error {
+  background: var(--error-subtle);
+  color: var(--error);
+}
+.fr-badge--error::before {
+  border-radius: 1px;
+} /* square, never colour only */
+.fr-badge--info {
+  background: var(--info-subtle);
+  color: var(--info);
+}
+.fr-badge--info::before {
+  width: 7px;
+  height: 7px;
+  background: transparent;
+  border: 2px solid currentColor;
+}
+.fr-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+  font: 400 12px/16px var(--font-sans);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+.fr-tag .fr-tag-x {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  border: none;
+  padding: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 2px;
+}
+.fr-tag .fr-tag-x:hover {
+  color: var(--error);
+}
+.fr-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--radius-full);
+  font: 500 12px/16px var(--font-sans);
+  background: var(--brand-subtle);
+  color: var(--brand);
+  border: 1.5px solid var(--bg-surface);
+}
+.fr-avatar--sm {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+.fr-avatar--more {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+} /* "+N" in fr-avatar-stack */
+.fr-avatar-stack {
+  display: inline-flex;
+}
+.fr-avatar-stack .fr-avatar + .fr-avatar {
+  margin-left: -6px;
+}

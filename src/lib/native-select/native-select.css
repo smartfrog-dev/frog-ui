@@ -1,0 +1,7 @@
+/* Native Select. Shared .fr-select rules live in form-field.css;
+   <fr-select-wrap> loads both files. */
+
+/* Select size sm */
+.fr-select--sm {
+  height: var(--control-sm);
+}

@@ -1,0 +1,142 @@
+/* Button and IconButton. Shared rules (focus ring, @keyframes fr-spin, reduced motion)
+   are in styles/frog-base.css. */
+
+/* ---------- Button ---------- */
+.fr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-md);
+  padding: 0 var(--space-4);
+  font: 500 14px/20px var(--font-sans);
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    background-color 120ms,
+    border-color 120ms,
+    color 120ms;
+}
+.fr-btn--sm {
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+}
+.fr-btn--touch {
+  height: var(--control-touch);
+  padding: 0 var(--space-4);
+}
+.fr-btn--primary {
+  background: var(--brand);
+  color: var(--text-on-brand);
+}
+.fr-btn--primary:hover,
+.fr-btn--primary.is-hover {
+  background: var(--brand-hover);
+}
+.fr-btn--primary:active,
+.fr-btn--primary.is-active {
+  background: var(--brand-active);
+}
+.fr-btn--secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-input);
+}
+.fr-btn--secondary:hover,
+.fr-btn--secondary.is-hover {
+  background: var(--bg-subtle);
+}
+.fr-btn--secondary:active,
+.fr-btn--secondary.is-active {
+  background: var(--border-subtle);
+}
+.fr-btn--ghost {
+  background: transparent;
+  color: var(--brand);
+}
+.fr-btn--ghost:hover,
+.fr-btn--ghost.is-hover {
+  background: var(--brand-subtle);
+}
+.fr-btn--ghost:active,
+.fr-btn--ghost.is-active {
+  background: var(--brand-subtle);
+  color: var(--brand-hover);
+}
+.fr-btn--danger {
+  background: var(--error);
+  color: var(--text-on-brand);
+}
+.fr-btn--danger:hover,
+.fr-btn--danger.is-hover {
+  background: var(--error-hover);
+}
+.fr-btn--danger:active,
+.fr-btn--danger.is-active {
+  background: var(--error-active);
+}
+.fr-btn:disabled,
+.fr-btn.is-disabled {
+  background: var(--bg-subtle);
+  color: var(--text-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.fr-btn--ghost:disabled,
+.fr-btn--ghost.is-disabled {
+  background: transparent;
+}
+.fr-btn .fr-ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.fr-btn.is-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+.fr-btn.is-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--text-on-brand);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: fr-spin 0.7s linear infinite;
+}
+.fr-btn--secondary.is-loading::after,
+.fr-btn--ghost.is-loading::after {
+  border-color: var(--brand);
+  border-right-color: transparent;
+}
+.fr-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.fr-icon-btn:hover,
+.fr-icon-btn.is-hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* IconButton size sm */
+.fr-icon-btn--sm {
+  width: var(--control-sm);
+  height: var(--control-sm);
+}

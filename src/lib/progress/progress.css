@@ -1,0 +1,80 @@
+/* Progress, ProgressRing, Spinner. Shared keyframes and reduced motion are in
+   styles/frog-base.css. */
+
+.fr-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.fr-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--brand);
+  transition: width 200ms;
+}
+.fr-progress--success > span {
+  background: var(--success);
+}
+.fr-progress--error > span {
+  background: var(--error);
+}
+.fr-progress.is-indeterminate > span {
+  width: 40%;
+  animation: fr-indeterminate 1.2s ease-in-out infinite;
+}
+.fr-spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid var(--border-subtle);
+  border-top-color: var(--brand);
+  animation: fr-spin 0.7s linear infinite;
+}
+.fr-ring {
+  transform: rotate(-90deg);
+}
+.fr-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.fr-ring .fr-ring-track {
+  stroke: var(--bg-subtle);
+}
+.fr-ring .fr-ring-bar {
+  stroke: var(--brand);
+  stroke-linecap: round;
+}
+
+/* ---------- Layout, named here ----------
+   The label row above the bar: label left, percent right, space-1 below. When it fails,
+   the label is in --error (the text itself says what failed, so the colour
+   is never the only signal). */
+fr-progress {
+  display: block;
+}
+.fr-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+.fr-progress-item--error .fr-progress-label {
+  color: var(--error);
+}
+fr-spinner {
+  display: inline-block;
+  flex: none;
+}
+/* The ring with its value in the centre: the SVG is rotated, so the number is an HTML
+   overlay, not SVG text. */
+fr-progress-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+fr-progress-ring > .fr-ring-value {
+  position: absolute;
+}

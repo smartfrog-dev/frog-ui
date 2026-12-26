@@ -1,0 +1,63 @@
+{
+  "name": "@smartfrog/frog-ui",
+  "version": "0.1.0",
+  "description": "Accessible Angular component library: signals, native HTML controls, light and dark theme.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "homepage": "https://smartfrog.app/services/angular-development",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smartfrog-dev/frog-ui.git"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "ng run frog-ui:storybook",
+    "build": "ng build",
+    "test": "ng test",
+    "build:storybook": "ng run frog-ui:build-storybook",
+    "e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "22.2.7",
+    "@angular/build": "22.2.7",
+    "@angular/cli": "~22.2.0",
+    "@angular/common": "~22.2.0",
+    "@angular/compiler": "~22.2.0",
+    "@angular/compiler-cli": "~22.2.0",
+    "@angular/core": "~22.2.0",
+    "@angular/forms": "~22.2.0",
+    "@angular/platform-browser": "~22.2.0",
+    "@angular/router": "~22.2.0",
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "1.65.0",
+    "@storybook/addon-docs": "^10.6.7",
+    "@storybook/angular": "^10.6.2",
+    "@testing-library/angular": "^19.6.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/user-event": "^14.6.10",
+    "@types/node": "^24.0.0",
+    "http-server": "^14.1.1",
+    "jsdom": "^27.1.0",
+    "ng-packagr": "~22.2.0",
+    "prettier": "^3.8.1",
+    "rxjs": "~7.8.0",
+    "storybook": "^10.6.2",
+    "typescript": "6.0.3",
+    "vitest": "^4.0.8"
+  },
+  "peerDependencies": {
+    "@angular/common": "~22.2.0",
+    "@angular/core": "~22.2.0",
+    "@angular/forms": "~22.2.0"
+  }
+}
